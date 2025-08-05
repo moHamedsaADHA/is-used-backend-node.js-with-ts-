@@ -24,13 +24,13 @@ declare class EmailService {
      */
     sendEmailVerificationEmail(to: string, name: string, verificationToken: string): Promise<boolean>;
     /**
-     * Send item sold notification email
+     * Send item sold notification to seller
      */
-    sendItemSoldNotification(to: string, sellerName: string, itemTitle: string, buyerName: string): Promise<boolean>;
+    sendItemSoldNotification(sellerEmail: string, sellerName: string, itemTitle: string, buyerName: string): Promise<boolean>;
     /**
-     * Send purchase confirmation email
+     * Send purchase confirmation to buyer
      */
-    sendPurchaseConfirmation(to: string, buyerName: string, itemTitle: string, sellerName: string): Promise<boolean>;
+    sendPurchaseConfirmation(buyerEmail: string, buyerName: string, itemTitle: string, sellerName: string): Promise<boolean>;
     /**
      * Test email configuration
      */

@@ -5,7 +5,11 @@
 
   const connectDB = async (): Promise<void> => {
     try {
-      const mongoURI = process.env.MONGO_URI 
+      const mongoURI = process.env.MONGO_URI;
+      
+      if (!mongoURI) {
+        throw new Error('MONGO_URI environment variable is not defined');
+      } 
       
       // MongoDB connection options for better reliability and longer timeouts
       const options = {
@@ -21,12 +25,12 @@
       };
 
       console.log('🔄 Connecting to MongoDB...');
-      console.log('📍 Connection URI:', MONGO_URI.replace(/\/\/([^:]+):([^@]+)@/, '//***:***@')); // Hide password in logs
+      console.log('📍 Connection URI:', mongoURI.replace(/\/\/([^:]+):([^@]+)@/, '//***:***@')); // Hide password in logs
       
       // Set mongoose buffer options globally - disable buffering for immediate error feedback
       mongoose.set('bufferCommands', false);
       
-      await mongoose.connect(MONGO_URI, options);
+      await mongoose.connect(mongoURI, options);
       
       console.log('🚀 MongoDB connected successfully');
       console.log('📊 Database:', mongoose.connection.db?.databaseName);

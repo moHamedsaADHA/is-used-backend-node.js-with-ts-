@@ -4,6 +4,7 @@ export interface ICategory extends Document {
     name: string;
     description?: string;
     icon?: string;
+    color?: string;
     parentCategory?: mongoose.Types.ObjectId;
     isActive: boolean;
     createdAt: Date;

@@ -8,8 +8,8 @@ import emailService from './utils/emailService';
 // Import routes
 import authRoutes from './routes/auth';
 import userRoutes from './routes/users';
-import itemRoutes from './routes/items';
-import categoryRoutes from './routes/categories';
+import itemRoutes from './routes/itemsR';
+import categoryRoutes from './routes/categoriesR';
 
 // Load environment variables
 dotenv.config();

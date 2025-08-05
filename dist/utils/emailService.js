@@ -9,7 +9,7 @@ dotenv_1.default.config();
 class EmailService {
     constructor() {
         this.transporter = nodemailer_1.default.createTransport({
-            host: process.env.EMAIL_HOST || 'smtp-relay.brevo.com',
+            host: process.env.EMAIL_HOST || '-relay.brevo.com',
             port: parseInt(process.env.EMAIL_PORT || '587'),
             secure: false, // true for 465, false for other ports
             auth: {
@@ -161,66 +161,76 @@ class EmailService {
         return this.sendEmail({ to, subject, html, text });
     }
     /**
-     * Send item sold notification email
+     * Send item sold notification to seller
      */
-    async sendItemSoldNotification(to, sellerName, itemTitle, buyerName) {
-        const subject = `Your item "${itemTitle}" has been sold!`;
+    async sendItemSoldNotification(sellerEmail, sellerName, itemTitle, buyerName) {
         const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <h2 style="color: #333;">Congratulations! Your item has been sold!</h2>
-        <p>Hello ${sellerName},</p>
-        <p>Great news! Your item <strong>"${itemTitle}"</strong> has been purchased by ${buyerName}.</p>
-        <p>Please coordinate with the buyer for payment and delivery details.</p>
-        <p>Thank you for using Is-Used Marketplace!</p>
-        <p>Best regards,<br>The Is-Used Marketplace Team</p>
+        <h2 style="color: #28a745;">تم بيع منتجك!</h2>
+        
+        <p>مرحباً ${sellerName},</p>
+        
+        <p>نود إعلامك بأن منتجك "<strong>${itemTitle}</strong>" قد تم بيعه بنجاح!</p>
+        
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+          <h3 style="color: #495057; margin-top: 0;">تفاصيل البيع:</h3>
+          <p><strong>المنتج:</strong> ${itemTitle}</p>
+          <p><strong>المشتري:</strong> ${buyerName}</p>
+          <p><strong>تاريخ البيع:</strong> ${new Date().toLocaleDateString('ar-SA')}</p>
+        </div>
+        
+        <p>يمكنك الآن التواصل مع المشتري لترتيب تسليم المنتج.</p>
+        
+        <p>شكراً لاستخدامك منصة Is-Used!</p>
+        
+        <hr style="border: none; border-top: 1px solid #dee2e6; margin: 30px 0;">
+        <p style="color: #6c757d; font-size: 12px;">
+          هذا إشعار تلقائي من منصة Is-Used للبيع والشراء
+        </p>
       </div>
     `;
-        const text = `
-      Congratulations! Your item has been sold!
-      
-      Hello ${sellerName},
-      
-      Great news! Your item "${itemTitle}" has been purchased by ${buyerName}.
-      
-      Please coordinate with the buyer for payment and delivery details.
-      
-      Thank you for using Is-Used Marketplace!
-      
-      Best regards,
-      The Is-Used Marketplace Team
-    `;
-        return this.sendEmail({ to, subject, html, text });
+        return this.sendEmail({
+            to: sellerEmail,
+            subject: `تم بيع منتجك: ${itemTitle}`,
+            html,
+            text: `تم بيع منتجك "${itemTitle}" للمشتري ${buyerName}`
+        });
     }
     /**
-     * Send purchase confirmation email
+     * Send purchase confirmation to buyer
      */
-    async sendPurchaseConfirmation(to, buyerName, itemTitle, sellerName) {
-        const subject = `Purchase Confirmation - "${itemTitle}"`;
+    async sendPurchaseConfirmation(buyerEmail, buyerName, itemTitle, sellerName) {
         const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <h2 style="color: #333;">Purchase Confirmation</h2>
-        <p>Hello ${buyerName},</p>
-        <p>Thank you for your purchase! You have successfully bought <strong>"${itemTitle}"</strong> from ${sellerName}.</p>
-        <p>The seller will contact you soon to arrange payment and delivery.</p>
-        <p>Thank you for using Is-Used Marketplace!</p>
-        <p>Best regards,<br>The Is-Used Marketplace Team</p>
+        <h2 style="color: #007bff;">تأكيد الشراء</h2>
+        
+        <p>مرحباً ${buyerName},</p>
+        
+        <p>تأكيد شرائك للمنتج "<strong>${itemTitle}</strong>" تم بنجاح!</p>
+        
+        <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+          <h3 style="color: #495057; margin-top: 0;">تفاصيل الشراء:</h3>
+          <p><strong>المنتج:</strong> ${itemTitle}</p>
+          <p><strong>البائع:</strong> ${sellerName}</p>
+          <p><strong>تاريخ الشراء:</strong> ${new Date().toLocaleDateString('ar-SA')}</p>
+        </div>
+        
+        <p>سيتواصل معك البائع قريباً لترتيب استلام المنتج.</p>
+        
+        <p>نشكرك لاستخدام منصة Is-Used!</p>
+        
+        <hr style="border: none; border-top: 1px solid #dee2e6; margin: 30px 0;">
+        <p style="color: #6c757d; font-size: 12px;">
+          هذا إشعار تلقائي من منصة Is-Used للبيع والشراء
+        </p>
       </div>
     `;
-        const text = `
-      Purchase Confirmation - "${itemTitle}"
-      
-      Hello ${buyerName},
-      
-      Thank you for your purchase! You have successfully bought "${itemTitle}" from ${sellerName}.
-      
-      The seller will contact you soon to arrange payment and delivery.
-      
-      Thank you for using Is-Used Marketplace!
-      
-      Best regards,
-      The Is-Used Marketplace Team
-    `;
-        return this.sendEmail({ to, subject, html, text });
+        return this.sendEmail({
+            to: buyerEmail,
+            subject: `تأكيد شراء: ${itemTitle}`,
+            html,
+            text: `تم تأكيد شرائك للمنتج "${itemTitle}" من البائع ${sellerName}`
+        });
     }
     /**
      * Test email configuration

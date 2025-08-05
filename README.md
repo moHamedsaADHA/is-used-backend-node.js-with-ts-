@@ -10,7 +10,6 @@
 - 👥 إدارة المستخدمين مع أدوار مختلفة (بائع، مشتري، كليهما)
 - 📦 إدارة المنتجات مع حالات مختلفة (متاح، محجوز، مباع)
 - 🏷️ نظام تصنيفات شامل مع إحصائيات
-- 📧 خدمة إرسال الإيميلات (Brevo SMTP)
 - 🔍 بحث متقدم وفلترة للمنتجات
 - 📊 نظام تقييمات وإحصائيات
 - 🗄️ قاعدة بيانات MongoDB مع Mongoose ODM
@@ -26,7 +25,6 @@
 | Mongoose v8.17.0 | ODM لـ MongoDB |
 | JWT | نظام التوكن |
 | bcryptjs | تشفير كلمات المرور |
-| Brevo SMTP | خدمة الإيميل |
 | Helmet | الحماية |
 | CORS | دعم الطلبات المتقاطعة |
 
@@ -79,13 +77,7 @@ PORT=3000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:3000
 
-# إعدادات البريد الإلكتروني (Brevo)
-EMAIL_HOST=smtp-relay.brevo.com
-EMAIL_PORT=587
-EMAIL_USER=your_brevo_email@example.com
-EMAIL_PASS=your_brevo_smtp_key
-EMAIL_FROM=noreply@is-used-marketplace.com
-```
+
 
 ### 4. تشغيل المشروع
 ```bash
@@ -437,7 +429,6 @@ GET /
 
 ## نظام الإيميلات
 
-يستخدم النظام خدمة Brevo SMTP لإرسال الإيميلات التالية:
 
 ### 1. إيميل الترحيب
 يُرسل عند التسجيل الجديد
@@ -725,7 +716,7 @@ src/
    JWT_REFRESH_EXPIRES_IN=30d
    
    # Email Configuration (for password reset)
-   EMAIL_HOST=smtp.gmail.com
+   EMAIL_HOST=.gmail.com
    EMAIL_PORT=587
    EMAIL_USER=your-email@gmail.com
    EMAIL_PASS=your-app-password

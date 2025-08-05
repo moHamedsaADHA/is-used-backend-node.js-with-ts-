@@ -51,6 +51,10 @@ const categorySchema = new mongoose_1.Schema({
         type: String,
         trim: true
     },
+    color: {
+        type: String,
+        trim: true
+    },
     parentCategory: {
         type: mongoose_1.Schema.Types.ObjectId,
         ref: 'Category',

@@ -12,6 +12,8 @@ const emailService_1 = __importDefault(require("./utils/emailService"));
 // Import routes
 const auth_1 = __importDefault(require("./routes/auth"));
 const users_1 = __importDefault(require("./routes/users"));
+const items_1 = __importDefault(require("./routes/items"));
+const categories_1 = __importDefault(require("./routes/categories"));
 // Load environment variables
 dotenv_1.default.config();
 const app = (0, express_1.default)();
@@ -45,6 +47,8 @@ app.get('/health', (req, res) => {
 // API Routes
 app.use('/api/auth', auth_1.default);
 app.use('/api/users', users_1.default);
+app.use('/api/items', items_1.default);
+app.use('/api/categories', categories_1.default);
 // Root endpoint
 app.get('/', (req, res) => {
     res.status(200).json({
@@ -54,6 +58,8 @@ app.get('/', (req, res) => {
         endpoints: {
             auth: '/api/auth',
             users: '/api/users',
+            items: '/api/items',
+            categories: '/api/categories',
             health: '/health'
         }
     });
