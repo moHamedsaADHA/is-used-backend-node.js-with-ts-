@@ -45,7 +45,6 @@ export class ItemController {
           message: 'Only sellers can create items'
         });
       }
-
       const item = new Item({
         title: title.trim(),
         description: description.trim(),

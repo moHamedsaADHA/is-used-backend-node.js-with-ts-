@@ -4,23 +4,18 @@ import User, { IUser } from '../models/User';
 import emailService from '../utils/emailService';
 
 export class RegisterController {
-  /**
-   * Register a new user
-   * POST /api/auth/register
-   */
+
   static async register(req: Request, res: Response): Promise<Response> {
     try {
       const { name, email, password, role, phone, address } = req.body;
 
-      // Validate required fields
       if (!name || !email || !password) {
         return res.status(400).json({
           success: false,
-          message: 'Name, email, and password are required'
+          message: 'name, email, and password are required'
         });
       }
-
-      // Check if user already exists
+      
       const existingUser = await User.findOne({ email: email.toLowerCase() });
       if (existingUser) {
         return res.status(409).json({
@@ -29,7 +24,6 @@ export class RegisterController {
         });
       }
 
-      // Validate password strength
       if (password.length < 6) {
         return res.status(400).json({
           success: false,
@@ -37,7 +31,6 @@ export class RegisterController {
         });
       }
 
-      // Validate role
       const validRoles = ['buyer', 'seller', 'both'];
       if (role && !validRoles.includes(role)) {
         return res.status(400).json({
@@ -46,7 +39,6 @@ export class RegisterController {
         });
       }
 
-      // Create new user
       const userData: Partial<IUser> = {
         name: name.trim(),
         email: email.toLowerCase().trim(),
@@ -59,10 +51,9 @@ export class RegisterController {
       const user = new User(userData);
       await user.save();
 
-      // Generate JWT tokens
       const jwtSecret = process.env.JWT_SECRET;
       const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET;
-      
+
       if (!jwtSecret || !jwtRefreshSecret) {
         return res.status(500).json({
           success: false,
@@ -70,10 +61,10 @@ export class RegisterController {
         });
       }
 
-      const tokenOptions: SignOptions = { 
+      const tokenOptions: SignOptions = {
         expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as jwt.SignOptions['expiresIn']
       };
-      const refreshTokenOptions: SignOptions = { 
+      const refreshTokenOptions: SignOptions = {
         expiresIn: (process.env.JWT_REFRESH_EXPIRES_IN || '30d') as jwt.SignOptions['expiresIn']
       };
 
@@ -89,7 +80,6 @@ export class RegisterController {
         refreshTokenOptions
       );
 
-      // Save refresh token to user
       user.refreshToken = refreshToken;
       await user.save();
 
@@ -98,7 +88,6 @@ export class RegisterController {
         console.error('Failed to send welcome email:', error);
       });
 
-      // Return success response
       return res.status(201).json({
         success: true,
         message: 'User registered successfully',

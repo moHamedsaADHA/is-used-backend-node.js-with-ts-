@@ -16,7 +16,7 @@ export const authenticate = async (req: AuthRequest, res: Response, next: NextFu
         message: 'Access denied. No token provided.' 
       });
     }
-
+    
     const token = authHeader.substring(7); // Remove 'Bearer ' prefix
     
     if (!token) {
